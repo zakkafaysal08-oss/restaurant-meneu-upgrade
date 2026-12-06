@@ -12,7 +12,10 @@
   const TAGS = {
     popular: "★ Popular", new: "New", veg: "Vegetarian", vegan: "Vegan", gf: "Gluten free", spicy: "🌶 Spicy",
   };
-  const FILTERS = [["veg", "🥕 Veg"], ["vegan", "🌱 Vegan"], ["gf", "Gluten free"], ["spicy", "🌶 Spicy"]];
+  const usedTags = new Set(MENU.flatMap(c => c.items.flatMap(it => it.tags || [])));
+  if (usedTags.has("vegan")) usedTags.add("veg");
+  // Only offer filters that at least one dish actually uses
+  const FILTERS = [["veg", "🥕 Veg"], ["vegan", "🌱 Vegan"], ["gf", "Gluten free"], ["spicy", "🌶 Spicy"]].filter(([k]) => usedTags.has(k));
 
   // Flatten items with stable ids
   MENU.forEach(c => c.items.forEach((it, i) => { it.id = `${slug(c.category)}-${i}`; it.category = c.category; }));
@@ -30,6 +33,11 @@
   // ── Header / footer
   document.title = `${R.name} · Menu`;
   $("#r-name").textContent = R.name;
+  if (R.logo) {
+    const img = Object.assign(document.createElement("img"), { src: R.logo, alt: "", className: "logo" });
+    img.onerror = () => img.remove();
+    $(".hero-inner").prepend(img);
+  }
   $("#r-tagline").textContent = R.tagline || "";
   if (R.hours) { $("#r-hours").textContent = "🕒 " + R.hours; $("#r-hours").hidden = false; }
   if (R.heroImage) $(".hero-bg").style.backgroundImage = `url("${R.heroImage}")`;
@@ -45,7 +53,7 @@
     R.address && `<span>📍 ${R.mapsUrl ? `<a href="${esc(R.mapsUrl)}" target="_blank" rel="noopener">${esc(R.address)}</a>` : esc(R.address)}</span>`,
     R.hours && `<span>🕒 ${esc(R.hours)}</span>`,
     R.phone && `<span>📞 <a href="tel:${esc(R.phone)}">${esc(R.phone)}</a></span>`,
-    `<span>Prices include VAT. Please tell us about any allergies.</span>`,
+    `<span>Please tell us about any allergies.</span>`,
   ].filter(Boolean).join("");
 
   // ── Order state
@@ -55,6 +63,7 @@
 
   // ── Filters
   const active = new Set();
+  $("#filters").hidden = !FILTERS.length;
   $("#filters").innerHTML = FILTERS.map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="false">${l}</button>`).join("");
   $("#filters").onclick = e => {
     const b = e.target.closest("[data-f]"); if (!b) return;

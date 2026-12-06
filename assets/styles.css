@@ -35,10 +35,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, h3 { font-family: var(--serif); letter-spacing: -.01em; margin: 0; }
 
 /* Hero */
-.hero { position: relative; color: #fff; min-height: 300px; display: grid; align-items: end; overflow: hidden; }
+.hero { position: relative; color: #fff; min-height: 340px; display: grid; align-items: end; overflow: hidden; }
 .hero-bg { position: absolute; inset: 0; background: #2a211b center/cover no-repeat; }
 .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.75)); }
 .hero-inner { position: relative; padding: 32px 20px 28px; max-width: 960px; width: 100%; margin: 0 auto; }
+.logo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.85); margin-bottom: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.3); background: #fff; display: block; }
 .hero h1 { font-size: clamp(36px, 8vw, 60px); line-height: 1; }
 .tagline { margin: 8px 0 0; font-size: 17px; opacity: .92; }
 .hours { margin: 6px 0 0; font-size: 14px; opacity: .8; }
