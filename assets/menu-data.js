@@ -574,9 +574,8 @@ window.MENU = [
         "image": "https://assets.hamsterpos.com/prodassets/menu-assets/product/145aff5f-4e1e-4590-8fa6-a4df9c7d8400_1791563672289.jpg"
       },
       {
-        "name": "Lemon & Mint",
+        "name": "Hamod and Na3na3",
         "price": 5.0,
-        "desc": "Hamod w Na3na3",
         "image": "https://assets.hamsterpos.com/prodassets/menu-assets/product/64e511e6-91d6-49b3-a1d8-3d3cc6f61d81_1791563685806.jpg"
       },
       {
@@ -585,21 +584,18 @@ window.MENU = [
         "image": "https://assets.hamsterpos.com/prodassets/menu-assets/product/5e2485ab-a750-45cd-9b87-0ca54f12ef5a_1791563691484.jpg"
       },
       {
-        "name": "Grape",
+        "name": "Enab",
         "price": 6.0,
-        "desc": "3enab",
         "image": "https://assets.hamsterpos.com/prodassets/menu-assets/product/f009284d-1824-4910-8664-6a4844ccda69_1791563696367.jpg"
       },
       {
-        "name": "Grape & Mint",
+        "name": "Enab& Na3na3",
         "price": 6.0,
-        "desc": "3enab w Na3na3",
         "image": "https://assets.hamsterpos.com/prodassets/menu-assets/product/d899176e-feec-46eb-ba54-4625c63f1b6b_1791563835435.jpg"
       },
       {
-        "name": "Gum Mix",
+        "name": "3elkeh with( Na3na3,2erfeh,meskeh)",
         "price": 6.0,
-        "desc": "Gum with mint, cinnamon & mastic",
         "image": "https://assets.hamsterpos.com/prodassets/menu-assets/product/7c77c23f-004c-4cd6-9268-655b5a7a5cd7_1791563840975.jpg"
       },
       {
@@ -623,13 +619,12 @@ window.MENU = [
         "image": "https://assets.hamsterpos.com/prodassets/menu-assets/product/b408a7bc-670e-48c6-9387-f8a1eef1c245_1791563860987.jpg"
       },
       {
-        "name": "Mint",
+        "name": "Na3na3",
         "price": 6.0,
-        "desc": "Na3na3",
         "image": "https://assets.hamsterpos.com/prodassets/menu-assets/product/1539af1c-bba1-4dbd-8799-54431edfc834_1791563866901.jpg"
       },
       {
-        "name": "Ajami",
+        "name": "3ajami",
         "price": 10.0,
         "image": "https://assets.hamsterpos.com/prodassets/menu-assets/product/3fcc323d-433d-4653-95d4-df6a3f662b47_1791563952091.jpg"
       }

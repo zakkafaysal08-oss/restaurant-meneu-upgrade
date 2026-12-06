@@ -23,11 +23,12 @@
 
   // ── Theme
   const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
+  const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+  const saved = store("theme");
   if (saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
   $("#theme-toggle").onclick = () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "" : "dark";
-    localStorage.setItem("theme", root.dataset.theme || "light");
+    store("theme", root.dataset.theme || "light");
   };
 
   // ── Header / footer
@@ -57,8 +58,9 @@
   ].filter(Boolean).join("");
 
   // ── Order state
-  const order = new Map(JSON.parse(sessionStorage.getItem("order") || "[]"));
-  const saveOrder = () => { sessionStorage.setItem("order", JSON.stringify([...order])); renderOrderBar(); render(); };
+  let order;
+  try { order = new Map(JSON.parse(sessionStorage.getItem("order") || "[]")); } catch { order = new Map(); }
+  const saveOrder = () => { try { sessionStorage.setItem("order", JSON.stringify([...order])); } catch {} renderOrderBar(); render(); };
   const setQty = (id, q) => { q > 0 ? order.set(id, q) : order.delete(id); saveOrder(); };
 
   // ── Filters
