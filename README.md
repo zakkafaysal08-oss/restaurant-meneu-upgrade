@@ -1,22 +1,24 @@
-# Restaurant Menu Upgrade
+# Kalamus Coffee Shop — menu redesign (demo)
 
-A fast, mobile-first digital menu, built to replace the basic hosted menu page.
+A redesigned digital menu for Kalamus Coffee Shop (Seaside Road, Qalamoun), built as a
+proposal to replace the current hosted menu page.
 
-## Features
-- Full-bleed hero with the restaurant name, tagline, hours and quick buttons (Call, WhatsApp, Directions, Instagram)
-- Sticky category bar that highlights the section you're reading as you scroll
-- Live search, plus dietary filters (Veg, Vegan, Gluten free, Spicy) that appear once dishes are tagged
-- Dish cards with photo, description, price, badges (Popular, New, Spicy…) and a "Sold out" state
-- Tap a dish to see the details, pick a quantity and add it to **My order**
-- Order summary with kitchen notes. Guests can show it to the server or send it via WhatsApp
-- Light and dark mode, accessible dialogs, no build step and no dependencies
+## What's new compared to the current menu
+1. **Welcome screen** in the café's own green, with a live "Open now / Closed" sign
+   (Beirut time) and Call, WhatsApp and Directions buttons
+2. **Arabic / English** switch for the whole page, including every dish
+3. **Photo-first layout**: big photo cards for dishes, a tidy price list for drinks
+4. **"Our picks"** swipeable row of featured dishes (set `featured: true` in the data)
+5. **Order by WhatsApp**: build an order, pick dine-in (table number) or pick-up, add notes,
+   and send it to the café, or show it full-screen to the waiter
+6. **Visit us** section with a drawn map, address, hours and phone
 
-## Editing the menu
-All content is in **`assets/menu-data.js`**: restaurant info (name, currency, phone,
-WhatsApp, address, hours, hero photo) and the list of categories and dishes.
-The menu was copied from the restaurant's current public online menu (114 items).
-Food photos and the logo load from the restaurant's existing image host.
+It also loads about 30 times less data than the current menu (about 0.5 MB vs about 15 MB) and is a
+normal web page that search engines can read.
+
+## Editing
+All content (dishes, prices, Arabic names, photos, phone, hours) is in `assets/menu-data.js`.
+Photos are in `assets/img/`, logos in `assets/brand/`.
 
 ## Running it
-Open `index.html` in a browser, or host the folder on any static host
-(GitHub Pages, Netlify, Vercel…).
+Open `index.html` in a browser, or host the folder on any static host.

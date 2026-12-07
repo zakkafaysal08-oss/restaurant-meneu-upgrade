@@ -1,71 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1f1a17" />
-  <title>Menu</title>
-  <meta name="description" content="Browse our menu, filter by diet, and build your order." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2b3f36" />
+  <title>Kalamus Coffee Shop · Menu</title>
+  <meta name="description" content="Kalamus Coffee Shop, Seaside Road, Qalamoun — full menu: food, coffee, drinks, desserts and shisha." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
-  <header class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <h1 id="r-name"></h1>
-      <p id="r-tagline" class="tagline"></p>
-      <p id="r-hours" class="hours" hidden></p>
-      <div class="hero-actions" id="hero-actions"></div>
+  <header class="hero">
+    <div class="hero-top">
+      <span class="kind" id="kind"></span>
+      <button class="lang" id="lang-btn" type="button"></button>
     </div>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">◐</button>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1><img id="wordmark" src="assets/brand/wordmark-green.jpg" alt="Kalamus Coffee Shop" width="750" height="422" /></h1>
+        <p class="tagline" id="tagline"></p>
+        <p class="status" id="status"></p>
+        <div class="actions" id="actions"></div>
+      </div>
+      <div class="collage" id="collage" aria-hidden="true"></div>
+    </div>
   </header>
 
-  <div class="sticky">
-    <div class="toolbar">
-      <label class="search">
-        <span aria-hidden="true">🔍</span>
-        <input id="search" type="search" placeholder="Search the menu…" autocomplete="off" />
-      </label>
-      <div class="filters" id="filters" role="group" aria-label="Dietary filters"></div>
+  <section class="band tiles-band">
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="band picks-band" id="picks-band">
+    <div class="row-head">
+      <h2 id="picks-title"></h2>
+      <div class="arrows">
+        <button type="button" id="prev" class="round" data-i="arrow"></button>
+        <button type="button" id="next" class="round" data-i="arrow"></button>
+      </div>
     </div>
-    <nav class="cats" id="cats" aria-label="Menu categories"></nav>
+    <div class="picks" id="picks"></div>
+  </section>
+
+  <div class="sticky">
+    <div class="sticky-in">
+      <label class="search"><span data-i="search"></span>
+        <input id="search" type="search" autocomplete="off" />
+      </label>
+      <nav class="chips" id="chips"></nav>
+    </div>
   </div>
 
   <main id="menu" class="menu"></main>
-  <p id="empty" class="empty" hidden>No dishes match your search.</p>
+  <p id="empty" class="empty" hidden></p>
 
+  <section class="band visit" id="visit"></section>
   <footer class="footer" id="footer"></footer>
 
-  <!-- Order bar -->
-  <button class="order-bar" id="order-bar" hidden>
-    <span class="count" id="order-count">0</span>
-    <span>View my order</span>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <button class="order-bar" id="order-bar" type="button" hidden>
+    <span class="count" id="order-count"></span>
+    <span id="order-label"></span>
     <strong id="order-total"></strong>
   </button>
 
-  <!-- Item dialog -->
   <dialog id="item-dialog" class="sheet">
-    <form method="dialog" class="sheet-close"><button aria-label="Close">✕</button></form>
+    <button class="x" type="button" data-close data-i="x"></button>
     <div id="item-body"></div>
   </dialog>
 
-  <!-- Order dialog -->
   <dialog id="order-dialog" class="sheet">
-    <form method="dialog" class="sheet-close"><button aria-label="Close">✕</button></form>
-    <h2>My order</h2>
-    <ul id="order-list" class="order-list"></ul>
-    <label class="note">Notes for the kitchen
-      <textarea id="order-note" rows="2" placeholder="Allergies, no onions, table number…"></textarea>
-    </label>
-    <div class="order-total-row"><span>Total</span><strong id="order-total-2"></strong></div>
-    <div class="order-actions">
-      <button class="btn ghost" id="order-clear">Clear</button>
-      <a class="btn primary" id="order-send" target="_blank" rel="noopener" hidden>Send via WhatsApp</a>
-    </div>
-    <p class="hint">Show this screen to your server, or send it to us.</p>
+    <button class="x" type="button" data-close data-i="x"></button>
+    <div id="order-body"></div>
   </dialog>
 
   <script src="assets/menu-data.js"></script>
